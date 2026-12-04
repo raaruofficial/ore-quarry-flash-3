@@ -1,0 +1,314 @@
+/* ORE QUARRY — HUD chrome. Clean, restrained, never competes with the pit. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #14100c;
+  color: #e8e2d6;
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#pit {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- top bar ---------- */
+
+#hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(10, 8, 6, 0.85), rgba(10, 8, 6, 0));
+  pointer-events: none;
+}
+
+#hud-top h1 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+#hud-top nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.mode-btn {
+  background: rgba(20, 16, 12, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e8e2d6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.mode-btn.active {
+  border-color: #ffb454;
+  color: #ffb454;
+}
+
+#mode-caption {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* ---------- banner ---------- */
+
+#banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: rgba(10, 8, 6, 0.82);
+  border: 1px solid #ffb454;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+#banner.show {
+  opacity: 1;
+}
+
+/* ---------- panels ---------- */
+
+#facts,
+#detail,
+#shift-console,
+#replay-controls {
+  transition: opacity 0.6s;
+}
+
+#facts {
+  position: fixed;
+  top: 76px;
+  right: 12px;
+  width: 250px;
+  background: rgba(14, 11, 8, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+#facts h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+}
+
+#facts dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0 0 10px;
+}
+
+#facts dt {
+  opacity: 0.65;
+  font-size: 12px;
+}
+
+#facts dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+
+#tile-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 38vh;
+  overflow-y: auto;
+}
+
+.trow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  font-variant-numeric: tabular-nums;
+}
+
+.trow.win {
+  background: rgba(255, 215, 106, 0.25);
+  border: 1px solid #ffd76a;
+}
+
+#detail {
+  position: fixed;
+  top: 76px;
+  left: 12px;
+  width: 240px;
+  min-height: 0;
+  background: rgba(14, 11, 8, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+#detail-title {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+#detail-body {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---------- replay controls ---------- */
+
+#replay-controls {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  background: rgba(14, 11, 8, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+#scrub {
+  width: 220px;
+}
+
+#replay-controls select,
+#replay-controls button {
+  background: rgba(20, 16, 12, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e8e2d6;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+/* ---------- shift console ---------- */
+
+#shift-console {
+  position: fixed;
+  bottom: 14px;
+  left: 12px;
+  width: 250px;
+  background: rgba(14, 11, 8, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+#shift-console h2 {
+  font-size: 12.5px;
+  margin: 0 0 8px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#shift-console label {
+  font-size: 12px;
+  opacity: 0.7;
+  display: block;
+}
+
+#shift-console input,
+#shift-console select {
+  width: 100%;
+  margin: 2px 0 8px;
+  background: #1d1712;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: inherit;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+#btn-shift {
+  width: 100%;
+  padding: 7px;
+  border-radius: 6px;
+  background: #2a231b;
+  color: #8d8271;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  cursor: not-allowed;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- per-tab accents ---------- */
+
+body[data-mode="replay"] .mode-btn.active {
+  border-color: #7fa8c9;
+  color: #7fa8c9;
+}
+
+body[data-mode="replay"] #banner {
+  border-color: #7fa8c9;
+}
+
+body[data-mode="ghost"] .mode-btn.active {
+  border-color: #35e0c8;
+  color: #35e0c8;
+}
+
+body[data-mode="ghost"] #banner {
+  border-color: #35e0c8;
+}
+
+body[data-mode="present"] .mode-btn.active,
+body[data-mode="ambient"] .mode-btn.active {
+  border-color: #ffb454;
+  color: #ffb454;
+}
+
+body[data-mode="present"] #banner,
+body[data-mode="ambient"] #banner {
+  border-color: #ffb454;
+}
+
+/* ---------- ambient: chrome fades away ---------- */
+
+body[data-mode="ambient"] #facts,
+body[data-mode="ambient"] #detail,
+body[data-mode="ambient"] #shift-console,
+body[data-mode="ambient"] #replay-controls {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}

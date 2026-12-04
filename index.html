@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORE Quarry</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <canvas id="pit"></canvas>
+
+    <header id="hud-top">
+      <h1>ORE Quarry</h1>
+      <nav>
+        <button class="mode-btn active" data-mode="present">Present</button>
+        <button class="mode-btn" data-mode="replay">Replay · HAUNT</button>
+        <button class="mode-btn" data-mode="ghost">Ghost · NIGHTSHIFT</button>
+        <button class="mode-btn" data-mode="ambient">Ambient</button>
+      </nav>
+      <p id="mode-caption">The mine, live now</p>
+    </header>
+
+    <div id="banner"></div>
+
+    <aside id="facts">
+      <h2>Facts</h2>
+      <dl>
+        <dt>Round</dt>
+        <dd id="fact-round">—</dd>
+        <dt>Total deployed SOL</dt>
+        <dd id="fact-deployed">—</dd>
+        <dt>Miner count</dt>
+        <dd id="fact-miners">—</dd>
+        <dt>Winning tile</dt>
+        <dd id="fact-winner">—</dd>
+        <dt>Motherlode</dt>
+        <dd id="fact-motherlode">—</dd>
+      </dl>
+      <div id="tile-grid"></div>
+    </aside>
+
+    <section id="detail">
+      <h2 id="detail-title"></h2>
+      <div id="detail-body"></div>
+    </section>
+
+    <div id="replay-controls">
+      <select id="replay-select">
+        <option value="round-ordinary-1">round-ordinary-1</option>
+        <option value="round-ordinary-2">round-ordinary-2</option>
+        <option value="round-ordinary-3">round-ordinary-3</option>
+        <option value="round-crowded">round-crowded</option>
+        <option value="round-motherlode">round-motherlode</option>
+      </select>
+      <button id="btn-play">Play</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0">
+      <select id="speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+
+    <section id="shift-console">
+      <h2>Nightshift — Shift Console</h2>
+      <p>Shifts are simulated and inert.</p>
+      <label for="shift-sol">SOL</label>
+      <input id="shift-sol" type="number" value="0.1" step="0.05" min="0">
+      <label for="shift-strategy">Strategy</label>
+      <select id="shift-strategy">
+        <option value="ev-max">ev-max</option>
+        <option value="balanced">balanced</option>
+        <option value="contrarian">contrarian</option>
+      </select>
+      <button id="btn-shift" disabled>Run this shift — simulated / inert</button>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
